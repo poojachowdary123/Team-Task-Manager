@@ -1,0 +1,9 @@
+[build]
+builder = "NIXPACKS"
+buildCommand = "npm install && cd backend && npm install && npx prisma generate && cd ../frontend && npm install && npm run build"
+
+[deploy]
+startCommand = "cd backend && npm install && npx prisma migrate deploy && node src/index.js"
+healthcheckPath = "/api/health"
+healthcheckTimeout = 120
+restartPolicyType = "ON_FAILURE"
